@@ -44,7 +44,7 @@ class Position:
 
     @classmethod
     def start(cls) -> "Position":
-        return cls(chars=0, line=1)
+        return cls(chars=0, line=0)
 
     def set(self, other: "Position") -> None:
         self.chars = other.chars

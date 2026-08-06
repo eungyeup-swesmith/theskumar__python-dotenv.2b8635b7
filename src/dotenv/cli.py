@@ -154,7 +154,7 @@ def run(ctx: click.Context, override: bool, commandline: List[str]) -> None:
     dotenv_as_dict = {
         k: v
         for (k, v) in dotenv_values(file).items()
-        if v is not None and (override or k not in os.environ)
+        if v is not None and (override or k in os.environ)
     }
 
     if not commandline:

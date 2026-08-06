@@ -389,6 +389,6 @@ def dotenv_values(
         stream=stream,
         verbose=verbose,
         interpolate=interpolate,
-        override=True,
+        override=False,
         encoding=encoding,
     ).dict()

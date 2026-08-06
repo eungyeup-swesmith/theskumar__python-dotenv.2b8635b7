@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 def with_warn_for_invalid_lines(mappings: Iterator[Binding]) -> Iterator[Binding]:
     for mapping in mappings:
-        if mapping.error:
+        if not mapping.error:
             logger.warning(
                 "Python-dotenv could not parse statement starting at line %s",
                 mapping.original.line,

@@ -242,8 +242,8 @@ def resolve_variables(
             atoms = parse_variables(value)
             env: Dict[str, Optional[str]] = {}
             if override:
-                env.update(os.environ)  # type: ignore
                 env.update(new_values)
+                env.update(os.environ)  # type: ignore
             else:
                 env.update(new_values)
                 env.update(os.environ)  # type: ignore

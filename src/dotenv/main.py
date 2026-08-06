@@ -73,7 +73,9 @@ class DotEnv:
         raw_values = self.parse()
 
         if self.interpolate:
-            self._dict = OrderedDict(resolve_variables(raw_values, override=self.override))
+            self._dict = OrderedDict(
+                resolve_variables(raw_values, override=not self.override)
+            )
         else:
             self._dict = OrderedDict(raw_values)
 

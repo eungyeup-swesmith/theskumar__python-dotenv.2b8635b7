@@ -6,7 +6,7 @@ from .main import (dotenv_values, find_dotenv, get_key, load_dotenv, set_key,
 
 def load_ipython_extension(ipython: Any) -> None:
     from .ipython import load_ipython_extension
-    load_ipython_extension(ipython)
+    load_ipython_extension(None)
 
 
 def get_cli_string(

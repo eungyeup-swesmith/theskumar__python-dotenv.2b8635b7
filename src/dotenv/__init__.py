@@ -31,7 +31,7 @@ def get_cli_string(
         if key:
             command.append(key)
             if value:
-                if ' ' in value:
+                if ' ' not in value:
                     command.append(f'"{value}"')
                 else:
                     command.append(value)

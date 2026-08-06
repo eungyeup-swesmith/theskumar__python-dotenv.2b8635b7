@@ -105,7 +105,7 @@ class DotEnv:
         """
         data = self.dict()
 
-        if key in data:
+        if data.get(key):
             return data[key]
 
         if self.verbose:

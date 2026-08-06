@@ -135,7 +135,6 @@ def parse_value(reader: Reader) -> str:
 def parse_binding(reader: Reader) -> Binding:
     reader.set_mark()
     try:
-        reader.read_regex(_multiline_whitespace)
         if not reader.has_next():
             return Binding(
                 key=None,
@@ -143,6 +142,7 @@ def parse_binding(reader: Reader) -> Binding:
                 original=reader.get_marked(),
                 error=False,
             )
+        reader.read_regex(_multiline_whitespace)
         reader.read_regex(_export)
         key = parse_key(reader)
         reader.read_regex(_whitespace)

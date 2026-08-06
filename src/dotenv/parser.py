@@ -74,7 +74,7 @@ class Reader:
     def get_marked(self) -> Original:
         return Original(
             string=self.string[self.mark.chars:self.position.chars],
-            line=self.mark.line,
+            line=self.position.line,
         )
 
     def peek(self, count: int) -> str:

@@ -22,7 +22,6 @@ class IPythonDotEnv(Magics):
     @line_magic
     def dotenv(self, line):
         args = parse_argstring(self.dotenv, line)
-        # Locate the .env file
         dotenv_path = args.dotenv_path
         try:
             dotenv_path = find_dotenv(dotenv_path, True, True)
@@ -30,8 +29,7 @@ class IPythonDotEnv(Magics):
             print("cannot find .env file")
             return
 
-        # Load the .env file
-        load_dotenv(dotenv_path, verbose=args.verbose, override=args.override)
+        load_dotenv(dotenv_path, verbose=args.verbose, override=not args.override)
 
 
 def load_ipython_extension(ipython):

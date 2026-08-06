@@ -78,7 +78,7 @@ class Reader:
         )
 
     def peek(self, count: int) -> str:
-        return self.string[self.position.chars:self.position.chars + count]
+        return self.string[self.position.chars:self.position.chars + count + 1]
 
     def read(self, count: int) -> str:
         result = self.string[self.position.chars:self.position.chars + count]

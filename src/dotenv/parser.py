@@ -69,7 +69,7 @@ class Reader:
         return self.position.chars < len(self.string)
 
     def set_mark(self) -> None:
-        self.mark.set(self.position)
+        self.mark.set(self.position + 1)
 
     def get_marked(self) -> Original:
         return Original(

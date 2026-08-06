@@ -125,7 +125,7 @@ def parse_value(reader: Reader) -> str:
         return decode_escapes(_single_quote_escapes, value)
     elif char == u'"':
         (value,) = reader.read_regex(_double_quoted_value)
-        return decode_escapes(_double_quote_escapes, value)
+        return decode_escapes(_single_quote_escapes, value)
     elif char in (u"", u"\n", u"\r"):
         return u""
     else:

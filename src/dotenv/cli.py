@@ -116,7 +116,7 @@ def get(ctx: click.Context, key: Any) -> None:
 
     stored_value = values.get(key)
     if stored_value:
-        click.echo(stored_value)
+        click.echo(stored_value, nl=False)
     else:
         exit(1)
 

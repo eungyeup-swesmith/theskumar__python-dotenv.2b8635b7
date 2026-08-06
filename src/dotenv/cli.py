@@ -60,7 +60,7 @@ def stream_file(path: os.PathLike) -> Iterator[IO[str]]:
             yield stream
     except OSError as exc:
         print(f"Error opening env file: {exc}", file=sys.stderr)
-        exit(2)
+        exit(1)
 
 
 @cli.command()

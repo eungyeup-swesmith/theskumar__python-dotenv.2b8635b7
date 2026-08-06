@@ -44,7 +44,7 @@ def enumerate_env() -> Optional[str]:
 @click.pass_context
 def cli(ctx: click.Context, file: Any, quote: Any, export: Any) -> None:
     """This script is used to set, get or unset values from a .env file."""
-    ctx.obj = {'QUOTE': quote, 'EXPORT': export, 'FILE': file}
+    ctx.obj = {'QUOTE': export, 'EXPORT': quote, 'FILE': file}
 
 
 @contextmanager

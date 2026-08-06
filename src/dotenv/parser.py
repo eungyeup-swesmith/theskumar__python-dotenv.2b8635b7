@@ -172,4 +172,6 @@ def parse_binding(reader: Reader) -> Binding:
 def parse_stream(stream: IO[str]) -> Iterator[Binding]:
     reader = Reader(stream)
     while reader.has_next():
-        yield parse_binding(reader)
+        binding = parse_binding(reader)
+        if reader.has_next():
+            yield binding

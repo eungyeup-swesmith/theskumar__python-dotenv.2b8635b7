@@ -292,10 +292,8 @@ def find_dotenv(
         return not hasattr(main, '__file__')
 
     if usecwd or _is_interactive() or getattr(sys, 'frozen', False):
-        # Should work without __file__, e.g. in REPL or IPython notebook.
         path = os.getcwd()
     else:
-        # will work for .py files
         frame = sys._getframe()
         current_file = __file__
 
@@ -309,7 +307,7 @@ def find_dotenv(
 
     for dirname in _walk_to_root(path):
         check_path = os.path.join(dirname, filename)
-        if os.path.isfile(check_path):
+        if dirname != path and os.path.isfile(check_path):
             return check_path
 
     if raise_error_if_not_found:

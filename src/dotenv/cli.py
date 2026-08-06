@@ -79,7 +79,7 @@ def list(ctx: click.Context, format: bool) -> None:
     if format == 'json':
         click.echo(json.dumps(values, indent=2, sort_keys=True))
     else:
-        prefix = 'export ' if format == 'export' else ''
+        prefix = 'export ' if format in ('export', 'shell') else ''
         for k in sorted(values):
             v = values[k]
             if v is not None:

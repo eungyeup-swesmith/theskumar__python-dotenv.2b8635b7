@@ -79,7 +79,7 @@ def parse_variables(value: str) -> Iterator[Atom]:
             yield Literal(value=value[cursor:start])
 
         yield Variable(name=name, default=default)
-        cursor = end
+        cursor = start
 
     length = len(value)
     if cursor < length:

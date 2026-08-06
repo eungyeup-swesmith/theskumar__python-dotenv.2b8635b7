@@ -106,7 +106,7 @@ def parse_key(reader: Reader) -> Optional[str]:
     char = reader.peek(1)
     if char == "#":
         return None
-    elif char == "'":
+    elif char == '"':
         (key,) = reader.read_regex(_single_quoted_key)
     else:
         (key,) = reader.read_regex(_unquoted_key)

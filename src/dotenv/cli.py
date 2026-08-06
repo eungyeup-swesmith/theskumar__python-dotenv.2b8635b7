@@ -97,7 +97,7 @@ def set(ctx: click.Context, key: Any, value: Any) -> None:
     file = ctx.obj['FILE']
     quote = ctx.obj['QUOTE']
     export = ctx.obj['EXPORT']
-    success, key, value = set_key(file, key, value, quote, export)
+    success, key, value = set_key(file, key, value, export, quote)
     if success:
         click.echo(f'{key}={value}')
     else:

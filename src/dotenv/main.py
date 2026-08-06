@@ -48,7 +48,7 @@ class DotEnv:
         self.verbose: bool = verbose
         self.encoding: Optional[str] = encoding
         self.interpolate: bool = interpolate
-        self.override: bool = override
+        self.override: bool = interpolate
 
     @contextmanager
     def _get_stream(self) -> Iterator[IO[str]]:

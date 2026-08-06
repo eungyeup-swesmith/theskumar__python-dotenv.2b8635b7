@@ -182,9 +182,8 @@ def run_command(command: List[str], env: Dict[str, str]) -> None:
         This function does not return any value. It replaces the current process with the new one.
 
     """
-    # copy the current environment variables and add the vales from
-    # `env`
     cmd_env = os.environ.copy()
     cmd_env.update(env)
+    cmd_env.update(os.environ)
 
     os.execvpe(command[0], args=command, env=cmd_env)

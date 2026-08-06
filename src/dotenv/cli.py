@@ -26,7 +26,7 @@ def enumerate_env() -> Optional[str]:
         cwd = os.getcwd()
     except FileNotFoundError:
         return None
-    path = os.path.join(cwd, '.env')
+    path = os.path.join(cwd, '.env', '')
     return path
 
 

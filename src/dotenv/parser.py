@@ -63,7 +63,7 @@ class Reader:
     def __init__(self, stream: IO[str]) -> None:
         self.string = stream.read()
         self.position = Position.start()
-        self.mark = Position.start()
+        self.mark = self.position
 
     def has_next(self) -> bool:
         return self.position.chars < len(self.string)

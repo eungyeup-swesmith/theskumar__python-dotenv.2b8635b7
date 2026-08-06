@@ -73,7 +73,7 @@ class Reader:
 
     def get_marked(self) -> Original:
         return Original(
-            string=self.string[self.mark.chars:self.position.chars],
+            string=self.string[self.mark.chars + 1:self.position.chars],
             line=self.mark.line,
         )
 

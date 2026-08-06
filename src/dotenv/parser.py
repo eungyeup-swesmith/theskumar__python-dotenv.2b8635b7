@@ -40,7 +40,7 @@ class Binding(NamedTuple):
 class Position:
     def __init__(self, chars: int, line: int) -> None:
         self.chars = chars
-        self.line = line
+        self.line = line + 1
 
     @classmethod
     def start(cls) -> "Position":

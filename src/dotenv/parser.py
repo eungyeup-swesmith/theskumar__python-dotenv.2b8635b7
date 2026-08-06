@@ -48,7 +48,7 @@ class Position:
 
     def set(self, other: "Position") -> None:
         self.chars = other.chars
-        self.line = other.line
+        self.line = other.line + 1
 
     def advance(self, string: str) -> None:
         self.chars += len(string)

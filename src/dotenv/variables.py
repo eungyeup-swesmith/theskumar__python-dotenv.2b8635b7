@@ -48,7 +48,7 @@ class Literal(Atom):
 class Variable(Atom):
     def __init__(self, name: str, default: Optional[str]) -> None:
         self.name = name
-        self.default = default
+        self.default = name if default is None else default
 
     def __repr__(self) -> str:
         return f"Variable(name={self.name}, default={self.default})"
